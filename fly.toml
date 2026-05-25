@@ -1,0 +1,22 @@
+# Fly.io config — deploys to Stockholm, Sweden (arn region)
+# Run: fly launch --region arn
+# Then: fly secrets set POLY_API_KEY=... POLY_API_SECRET=... etc.
+
+app = "polymarket-latency-bot"
+primary_region = "arn"  # Stockholm, Sweden — outside US geofence
+
+[build]
+
+[env]
+  MIN_DRIFT_PCT = "0.18"
+  BET_FRACTION = "0.03"
+  MAX_BET_USDC = "25"
+  ORACLE_STALE_SECS = "4.0"
+  MAX_HOURS_TO_RESOLVE = "3.0"
+  MIN_MINUTES_TO_RESOLVE = "8.0"
+  MOMENTUM_WINDOW_SECS = "45.0"
+  MIN_MARKET_LIQUIDITY = "5000"
+
+[[vm]]
+  size = "shared-cpu-1x"   # 256MB RAM — sufficient for async Python bot
+  memory = "256mb"
