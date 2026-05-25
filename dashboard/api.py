@@ -119,6 +119,11 @@ async def get_state():
     }
 
 
+@app.get("/health")
+async def health():
+    return {"ok": True, "service": "polymarket-latency-bot"}
+
+
 @app.get("/api/trades")
 async def get_trades():
     return {"ok": True, "trades": _trade_log}

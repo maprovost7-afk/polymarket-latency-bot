@@ -1,6 +1,7 @@
 # Fly.io config — deploys to Stockholm, Sweden (arn region)
-# Run: fly launch --region arn
-# Then: fly secrets set POLY_API_KEY=... POLY_API_SECRET=... etc.
+# Run: fly launch --region arn --no-deploy
+# Then: fly secrets set POLY_API_KEY=... etc.
+# Then: fly deploy
 
 app = "polymarket-latency-bot"
 primary_region = "arn"  # Stockholm, Sweden — outside US geofence
@@ -8,15 +9,40 @@ primary_region = "arn"  # Stockholm, Sweden — outside US geofence
 [build]
 
 [env]
-  MIN_DRIFT_PCT = "0.18"
-  BET_FRACTION = "0.03"
-  MAX_BET_USDC = "25"
+  PORT              = "8080"
+  MIN_DRIFT_PCT     = "0.18"
+  BET_FRACTION      = "0.03"
+  MAX_BET_USDC      = "25"
   ORACLE_STALE_SECS = "4.0"
-  MAX_HOURS_TO_RESOLVE = "3.0"
+  MAX_HOURS_TO_RESOLVE   = "3.0"
   MIN_MINUTES_TO_RESOLVE = "8.0"
-  MOMENTUM_WINDOW_SECS = "45.0"
-  MIN_MARKET_LIQUIDITY = "5000"
+  MOMENTUM_WINDOW_SECS   = "45.0"
+  MIN_MARKET_LIQUIDITY   = "5000"
+
+[[services]]
+  internal_port = 8080
+  protocol      = "tcp"
+
+  [[services.ports]]
+    port     = 80
+    handlers = ["http"]
+
+  [[services.ports]]
+    port     = 443
+    handlers = ["tls", "http"]
+
+  [services.concurrency]
+    type       = "connections"
+    hard_limit = 25
+    soft_limit = 20
+
+  [[services.http_checks]]
+    interval     = 15000
+    timeout      = 5000
+    grace_period = "30s"
+    method       = "GET"
+    path         = "/health"
 
 [[vm]]
-  size = "shared-cpu-1x"   # 256MB RAM — sufficient for async Python bot
+  size   = "shared-cpu-1x"
   memory = "256mb"
