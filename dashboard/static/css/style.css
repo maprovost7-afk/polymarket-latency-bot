@@ -1,31 +1,71 @@
-/* ── GRAVIA Dark Dashboard — Polymarket Live ── */
+/* ── ORGANIC POLY Dashboard — Chelsea FC Theme ── */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;900&display=swap');
 
 :root {
-  --bg:        #0a0a0f;
-  --bg2:       #0f0f18;
-  --card:      #12121e;
-  --card2:     #161625;
-  --border:    #1e1e35;
-  --pink:      #ff2d78;
-  --pink-dim:  #ff2d7866;
-  --green:     #00ff8c;
-  --green-dim: #00ff8c44;
-  --cyan:      #00d4ff;
-  --yellow:    #ffd24d;
-  --text:      #d4d4e8;
-  --text-dim:  #6666aa;
-  --font:      'JetBrains Mono', 'Courier New', monospace;
+  --bg:         #040d1a;
+  --bg2:        #060f20;
+  --card:       #0a1628;
+  --card2:      #0d1e35;
+  --border:     #1a3a6e;
+  --blue:       #034694;        /* Chelsea blue */
+  --blue-dim:   #03469466;
+  --blue-bright:#1a6fd4;
+  --gold:       #DBA111;        /* Chelsea gold */
+  --gold-dim:   #DBA11166;
+  --gold-bright:#f5c842;
+  --green:      #00e676;
+  --green-dim:  #00e67644;
+  --red:        #ff3d57;
+  --red-dim:    #ff3d5766;
+  --cyan:       #00d4ff;
+  --text:       #c8d8f0;
+  --text-dim:   #4a6a9a;
+  --font:       'JetBrains Mono', 'Courier New', monospace;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   background: var(--bg);
+  background-image:
+    /* Chelsea stadium atmosphere — radial glows from center */
+    radial-gradient(ellipse 120% 60% at 50% -10%, rgba(3,70,148,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 40% at 50% 110%, rgba(219,161,17,0.12) 0%, transparent 50%),
+    /* Subtle pitch lines */
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 79px,
+      rgba(3,70,148,0.04) 79px,
+      rgba(3,70,148,0.04) 80px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 79px,
+      rgba(3,70,148,0.04) 79px,
+      rgba(3,70,148,0.04) 80px
+    );
   color: var(--text);
   font-family: var(--font);
   font-size: 12px;
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+/* Chelsea crest watermark */
+body::before {
+  content: '⚽';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 600px;
+  opacity: 0.012;
+  pointer-events: none;
+  z-index: 0;
+  filter: sepia(1) saturate(0) brightness(2);
 }
 
 /* ── TOP BAR ──────────────────────────────────────────────────────── */
@@ -34,25 +74,27 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 10px 20px;
-  background: var(--bg2);
+  background: linear-gradient(90deg, #040d1a 0%, #060f20 40%, #07122a 60%, #040d1a 100%);
   border-bottom: 1px solid var(--border);
+  border-bottom-color: var(--gold);
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: 0 2px 24px rgba(3,70,148,0.4);
 }
 
 .brand {
   font-size: 20px;
   font-weight: 900;
   letter-spacing: 6px;
-  color: var(--pink);
-  text-shadow: 0 0 20px var(--pink-dim);
+  color: var(--gold);
+  text-shadow: 0 0 20px var(--gold-dim), 0 0 40px rgba(219,161,17,0.3);
 }
 
 .subtitle {
   font-size: 9px;
   letter-spacing: 4px;
-  color: var(--text-dim);
+  color: var(--blue-bright);
   margin-left: 12px;
 }
 
@@ -79,7 +121,7 @@ body {
   font-weight: 900;
   color: #fff;
   margin: 0 12px;
-  text-shadow: 0 0 30px rgba(255,255,255,0.3);
+  text-shadow: 0 0 30px rgba(3,70,148,0.6);
   letter-spacing: 1px;
 }
 
@@ -88,7 +130,7 @@ body {
   font-weight: 700;
   color: var(--green);
 }
-.momentum.negative { color: var(--pink); }
+.momentum.negative { color: var(--red); }
 
 .topbar-right { display: flex; align-items: center; gap: 20px; }
 
@@ -97,11 +139,11 @@ body {
   color: var(--text-dim);
   letter-spacing: 1px;
 }
-.stat-item strong { color: var(--text); margin-left: 6px; }
+.stat-item strong { color: var(--gold); margin-left: 6px; }
 
 .clock {
   font-size: 11px;
-  color: var(--text-dim);
+  color: var(--blue-bright);
   min-width: 80px;
 }
 
@@ -112,6 +154,8 @@ body {
   gap: 12px;
   padding: 12px;
   min-height: calc(100vh - 54px);
+  position: relative;
+  z-index: 1;
 }
 
 .col-left, .col-right { display: flex; flex-direction: column; gap: 12px; }
@@ -131,14 +175,14 @@ body {
   content: '';
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--pink-dim), transparent);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold), var(--gold-dim), transparent);
 }
 
 .card-title {
   font-size: 9px;
   letter-spacing: 3px;
-  color: var(--text-dim);
+  color: var(--blue-bright);
   margin-bottom: 12px;
   text-transform: uppercase;
 }
@@ -162,18 +206,19 @@ body {
   font-size: 16px;
   font-weight: 900;
   letter-spacing: 2px;
-  color: #fff;
+  color: var(--gold);
 }
 
 .live-badge {
-  background: var(--pink);
-  color: #fff;
+  background: var(--blue);
+  color: var(--gold);
   font-size: 8px;
   font-weight: 700;
   padding: 2px 6px;
   border-radius: 3px;
   letter-spacing: 2px;
   margin-left: 8px;
+  border: 1px solid var(--gold-dim);
   animation: blink 1.5s infinite;
 }
 
@@ -184,8 +229,8 @@ body {
 .streak-val {
   font-size: 32px;
   font-weight: 900;
-  color: var(--green);
-  text-shadow: 0 0 20px var(--green-dim);
+  color: var(--gold);
+  text-shadow: 0 0 20px var(--gold-dim);
   line-height: 1;
 }
 
@@ -193,20 +238,21 @@ body {
   text-align: center;
   margin: 16px 0;
   padding: 12px;
-  background: var(--bg);
+  background: rgba(3,70,148,0.2);
   border-radius: 6px;
   border: 1px solid var(--border);
+  border-color: var(--gold-dim);
 }
 .bankroll-val {
   display: block;
   font-size: 32px;
   font-weight: 900;
-  color: var(--green);
-  text-shadow: 0 0 30px var(--green-dim);
+  color: var(--gold);
+  text-shadow: 0 0 30px var(--gold-dim);
 }
 .bankroll-label {
   font-size: 8px;
-  color: var(--text-dim);
+  color: var(--blue-bright);
   letter-spacing: 3px;
 }
 
@@ -217,46 +263,46 @@ body {
 }
 
 .stat-box {
-  background: var(--bg);
+  background: rgba(3,70,148,0.15);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 8px;
   display: flex;
   flex-direction: column;
 }
-.stat-box .sl { font-size: 8px; color: var(--text-dim); letter-spacing: 2px; margin-bottom: 4px; }
+.stat-box .sl { font-size: 8px; color: var(--blue-bright); letter-spacing: 2px; margin-bottom: 4px; }
 .stat-box strong { font-size: 16px; font-weight: 700; color: #fff; }
 
 /* ── POSITIONS ────────────────────────────────────────────────────── */
 .positions-list { display: flex; flex-direction: column; gap: 8px; max-height: 200px; overflow-y: auto; }
 
 .position-row {
-  background: var(--bg);
+  background: rgba(3,70,148,0.15);
   border: 1px solid var(--border);
   border-left: 3px solid var(--green);
   border-radius: 4px;
   padding: 8px 10px;
   font-size: 11px;
 }
-.position-row.no-side { border-left-color: var(--pink); }
+.position-row.no-side { border-left-color: var(--red); }
 
 .pos-market { color: var(--text-dim); font-size: 9px; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pos-details { display: flex; gap: 12px; }
 .pos-dir { font-weight: 700; }
 .pos-dir.yes { color: var(--green); }
-.pos-dir.no { color: var(--pink); }
+.pos-dir.no { color: var(--red); }
 
 /* ── ORACLE DRIFT ─────────────────────────────────────────────────── */
 .drift-legend { display: flex; gap: 16px; margin-bottom: 10px; }
 .legend-item { display: flex; align-items: center; gap: 4px; font-size: 9px; color: var(--text-dim); }
 .legend-item .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
 .legend-item .dot.green { background: var(--green); box-shadow: 0 0 6px var(--green); }
-.legend-item .dot.pink { background: var(--pink); box-shadow: 0 0 6px var(--pink); }
+.legend-item .dot.pink  { background: var(--red);   box-shadow: 0 0 6px var(--red); }
 
 .markets-list { display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto; }
 
 .market-row {
-  background: var(--bg);
+  background: rgba(3,70,148,0.12);
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 8px;
@@ -267,12 +313,12 @@ body {
 .market-q { font-size: 9px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .market-stats { display: flex; gap: 12px; align-items: center; }
 .market-drift { font-size: 12px; font-weight: 700; }
-.market-drift.up { color: var(--green); }
-.market-drift.down { color: var(--pink); }
+.market-drift.up   { color: var(--green); }
+.market-drift.down { color: var(--red); }
 .market-drift.flat { color: var(--text-dim); }
 .market-ttr { font-size: 9px; color: var(--text-dim); }
 .market-lag { font-size: 9px; }
-.market-lag.stale { color: var(--yellow); }
+.market-lag.stale { color: var(--gold); }
 
 /* ── MARKET TABLE ─────────────────────────────────────────────────── */
 .market-table-wrap { overflow-x: auto; max-height: 220px; overflow-y: auto; }
@@ -282,12 +328,12 @@ body {
   padding: 6px 8px;
   font-size: 8px;
   letter-spacing: 2px;
-  color: var(--text-dim);
+  color: var(--blue-bright);
   border-bottom: 1px solid var(--border);
   position: sticky; top: 0; background: var(--card);
 }
 .market-table td { padding: 6px 8px; border-bottom: 1px solid var(--border); }
-.market-table tr:hover td { background: var(--bg); }
+.market-table tr:hover td { background: rgba(3,70,148,0.15); }
 
 /* ── EXECUTION LOG ────────────────────────────────────────────────── */
 .exec-log-card { flex: 1; }
@@ -306,29 +352,31 @@ body {
   gap: 8px;
   align-items: center;
   padding: 4px 6px;
-  background: var(--bg);
+  background: rgba(3,70,148,0.12);
   border-radius: 3px;
   border-left: 2px solid transparent;
 }
 .log-row.yes-side { border-left-color: var(--green); }
-.log-row.no-side { border-left-color: var(--pink); }
-.log-ts { color: var(--text-dim); font-size: 8px; }
+.log-row.no-side  { border-left-color: var(--red); }
+.log-ts  { color: var(--text-dim); font-size: 8px; }
 .log-dir { font-weight: 700; font-size: 10px; }
 .log-dir.yes { color: var(--green); }
-.log-dir.no { color: var(--pink); }
-.log-mkt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.log-size { color: var(--cyan); font-weight: 700; }
+.log-dir.no  { color: var(--red); }
+.log-mkt  { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.log-size { color: var(--gold); font-weight: 700; }
 
 /* ── SERVER INFO ──────────────────────────────────────────────────── */
 .server-info { display: flex; flex-direction: column; gap: 8px; }
 .server-stat { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); }
-.server-stat .sl { font-size: 9px; color: var(--text-dim); letter-spacing: 2px; }
+.server-stat .sl { font-size: 9px; color: var(--blue-bright); letter-spacing: 2px; }
 .server-stat strong { font-size: 11px; letter-spacing: 1px; }
 
 /* ── UTILS ────────────────────────────────────────────────────────── */
 .green  { color: var(--green); }
-.pink   { color: var(--pink); }
-.yellow { color: var(--yellow); }
+.pink   { color: var(--red); }
+.yellow { color: var(--gold); }
+.gold   { color: var(--gold); }
+.blue   { color: var(--blue-bright); }
 .empty-state { color: var(--text-dim); font-size: 10px; text-align: center; padding: 16px; }
 
 .chart-card canvas { width: 100% !important; }
@@ -337,11 +385,23 @@ body {
 ::-webkit-scrollbar { width: 4px; height: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
-::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+::-webkit-scrollbar-thumb:hover { background: var(--blue-bright); }
 
-/* glow pulse on active edge */
+/* glow pulse on active edge — gold for Chelsea */
 @keyframes edgePulse {
-  0%, 100% { box-shadow: 0 0 0 0 var(--pink-dim); }
-  50% { box-shadow: 0 0 20px 4px var(--pink-dim); }
+  0%, 100% { box-shadow: 0 0 0 0 var(--gold-dim); }
+  50%       { box-shadow: 0 0 20px 4px var(--gold-dim); }
 }
-.edge-active { animation: edgePulse 1s infinite; }
+.edge-active { animation: edgePulse 1s infinite; color: var(--gold) !important; }
+
+/* Chelsea blue accent line on trader card */
+.trader-card::after {
+  content: 'CFC';
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: var(--border);
+  font-weight: 900;
+}

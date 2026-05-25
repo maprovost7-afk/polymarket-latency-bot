@@ -1,16 +1,25 @@
-/* ── GRAVIA Polymarket Dashboard — Live JS ── */
+/* ── ORGANIC POLY Dashboard — Chelsea FC Theme — Live JS ── */
 
 const WS_URL = `ws://${location.host}/ws`;
 const API_URL = '/api/state';
 
 // ── Chart setup ──────────────────────────────────────────────────────────────
+// Chelsea FC palette
+const CFC_BLUE  = '#034694';
+const CFC_GOLD  = '#DBA111';
+const CFC_BRIGHT= '#1a6fd4';
+const C_GREEN   = '#00e676';
+const C_RED     = '#ff3d57';
+const C_GRID    = '#1a3a6e';
+const C_TICK    = '#4a6a9a';
+
 const chartDefaults = {
   responsive: true,
   animation: false,
   plugins: { legend: { display: false }, tooltip: { enabled: false } },
   scales: {
     x: { display: false },
-    y: { display: true, grid: { color: '#1e1e35' }, ticks: { color: '#6666aa', font: { size: 9 } } }
+    y: { display: true, grid: { color: C_GRID }, ticks: { color: C_TICK, font: { size: 9 } } }
   }
 };
 
@@ -22,13 +31,13 @@ const btcChart = new Chart(btcCtx, {
     labels: new Array(120).fill(''),
     datasets: [{
       data: new Array(120).fill(null),
-      borderColor: '#ff2d78',
-      borderWidth: 1.5,
+      borderColor: CFC_GOLD,
+      borderWidth: 2,
       pointRadius: 0,
       fill: true,
       backgroundColor: (ctx) => {
         const g = ctx.chart.ctx.createLinearGradient(0, 0, 0, 200);
-        g.addColorStop(0, '#ff2d7822');
+        g.addColorStop(0, 'rgba(219,161,17,0.25)');
         g.addColorStop(1, 'transparent');
         return g;
       },
@@ -48,7 +57,7 @@ const driftChart = new Chart(driftCtx, {
       data: new Array(60).fill(0),
       backgroundColor: (ctx) => {
         const v = ctx.dataset.data[ctx.dataIndex];
-        return v > 0.18 ? '#00ff8c88' : v < -0.18 ? '#ff2d7888' : '#6666aa44';
+        return v > 0.18 ? '#00e67688' : v < -0.18 ? '#ff3d5788' : '#1a3a6e55';
       },
       borderWidth: 0,
     }]
@@ -57,7 +66,7 @@ const driftChart = new Chart(driftCtx, {
     ...chartDefaults,
     scales: {
       x: { display: false },
-      y: { display: true, grid: { color: '#1e1e35' }, ticks: { color: '#6666aa', font: { size: 9 }, callback: v => v.toFixed(2) + '%' } }
+      y: { display: true, grid: { color: C_GRID }, ticks: { color: C_TICK, font: { size: 9 }, callback: v => v.toFixed(2) + '%' } }
     }
   }
 });
@@ -70,11 +79,11 @@ const pnlChart = new Chart(pnlCtx, {
     labels: new Array(60).fill(''),
     datasets: [{
       data: new Array(60).fill(null),
-      borderColor: '#00ff8c',
-      borderWidth: 1.5,
+      borderColor: CFC_BRIGHT,
+      borderWidth: 2,
       pointRadius: 0,
       fill: true,
-      backgroundColor: 'rgba(0,255,140,0.1)',
+      backgroundColor: 'rgba(3,70,148,0.25)',
       tension: 0.4,
     }]
   },
@@ -113,8 +122,8 @@ function render(data) {
   const btc = data.btc_price || 0;
   const btcEl = document.getElementById('btc-price');
   btcEl.textContent = '$' + btc.toLocaleString('en-US', { minimumFractionDigits: 2 });
-  if (btc > prevBtc) { btcEl.style.color = '#00ff8c'; }
-  else if (btc < prevBtc) { btcEl.style.color = '#ff2d78'; }
+  if (btc > prevBtc) { btcEl.style.color = '#00e676'; }
+  else if (btc < prevBtc) { btcEl.style.color = '#ff3d57'; }
   else { btcEl.style.color = '#fff'; }
   prevBtc = btc;
 
@@ -258,7 +267,7 @@ function connectWS() {
 
   ws.onopen = () => {
     wsRetries = 0;
-    document.getElementById('live-dot').style.color = '#00ff8c';
+    document.getElementById('live-dot').style.color = '#00e676';
     console.log('WS connected');
   };
 
@@ -274,7 +283,7 @@ function connectWS() {
   };
 
   ws.onclose = () => {
-    document.getElementById('live-dot').style.color = '#ff2d78';
+    document.getElementById('live-dot').style.color = '#ff3d57';
     wsRetries++;
     const delay = Math.min(wsRetries * 1000, 10000);
     console.log(`WS closed — reconnecting in ${delay}ms`);
