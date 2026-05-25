@@ -96,7 +96,28 @@ class OracleMonitor:
             btc_markets = []
             for m_data in markets_data:
                 q = m_data.get("question", "").upper()
-                if "BTC" not in q and "BITCOIN" not in q:
+
+                # ONLY target BTC up/down directional markets.
+                # These resolve on whether BTC is UP or DOWN over the window —
+                # perfect for latency arb since the direction is knowable from CEX.
+                # Skip "will BTC be above $X" price-point markets (different structure).
+                is_btc = "BTC" in q or "BITCOIN" in q
+                is_directional = any(kw in q for kw in [
+                    "WILL BTC GO UP", "WILL BTC GO DOWN",
+                    "BTC UP", "BTC DOWN",
+                    "BTC HIGHER", "BTC LOWER",
+                    "BTC PUMP", "BTC DUMP",
+                    "BITCOIN UP", "BITCOIN DOWN",
+                    "BTC RISE", "BTC FALL",
+                    "BTC PRICE INCREASE", "BTC PRICE DECREASE",
+                ])
+                # Also accept 1h/15min price resolution markets (common on Polymarket)
+                is_price_resolution = is_btc and any(kw in q for kw in [
+                    "1H", "1 HOUR", "15 MIN", "15MIN", "30 MIN", "30MIN",
+                    "HOURLY", "END OF HOUR",
+                ])
+
+                if not (is_directional or is_price_resolution):
                     continue
 
                 m = Market(m_data)

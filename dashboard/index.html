@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRAVIA • Polymarket Live</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ── TOP BAR ─────────────────────────────────────────────────────────── -->
+<header class="topbar">
+  <div class="topbar-left">
+    <span class="brand">GRAVIA</span>
+    <span class="subtitle">BTC POLYMARKET</span>
+    <span class="dot live" id="live-dot">● LIVE</span>
+  </div>
+  <div class="topbar-center">
+    <span class="btc-label">BTC/USDT</span>
+    <span class="btc-price" id="btc-price">$—</span>
+    <span class="momentum" id="momentum">—%</span>
+  </div>
+  <div class="topbar-right">
+    <span class="stat-item">TRADES <strong id="trade-count">0</strong></span>
+    <span class="stat-item">RISKED <strong id="total-risked">$0</strong></span>
+    <span class="clock" id="clock">—</span>
+  </div>
+</header>
+
+<!-- ── MAIN GRID ──────────────────────────────────────────────────────── -->
+<main class="grid">
+
+  <!-- LEFT: Trader card + positions -->
+  <section class="col-left">
+
+    <div class="card trader-card">
+      <div class="trader-header">
+        <div class="trader-id">
+          <span class="trader-name">GRAVIA_001</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <div class="streak-box">
+          <span class="streak-label">WIN STREAK</span>
+          <span class="streak-val" id="streak">0</span>
+        </div>
+      </div>
+      <div class="bankroll-display">
+        <span class="bankroll-val" id="bankroll">$0.00</span>
+        <span class="bankroll-label">USDC BALANCE</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-box">
+          <span class="sl">TRADES</span>
+          <strong id="stat-trades">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="sl">WIN RATE</span>
+          <strong id="stat-wr">—%</strong>
+        </div>
+        <div class="stat-box">
+          <span class="sl">OPEN</span>
+          <strong id="stat-open">0</strong>
+        </div>
+        <div class="stat-box">
+          <span class="sl">P&amp;L</span>
+          <strong id="stat-pnl" class="green">$0.00</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Positions -->
+    <div class="card">
+      <div class="card-title">OPEN POSITIONS</div>
+      <div class="positions-list" id="positions-list">
+        <div class="empty-state">No open positions</div>
+      </div>
+    </div>
+
+    <!-- Oracle Drift Monitor -->
+    <div class="card">
+      <div class="card-title">ORACLE DRIFT MONITOR</div>
+      <div class="drift-legend">
+        <span class="legend-item"><span class="dot green"></span> Binance (live)</span>
+        <span class="legend-item"><span class="dot pink"></span> Polymarket oracle</span>
+      </div>
+      <div class="markets-list" id="markets-list">
+        <div class="empty-state">Scanning markets...</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CENTER: BTC price chart + drift chart -->
+  <section class="col-center">
+
+    <div class="card chart-card">
+      <div class="card-title">BTC PRICE <span class="chart-subtitle">LIVE · 60s window</span></div>
+      <canvas id="btcChart" height="160"></canvas>
+    </div>
+
+    <div class="card chart-card">
+      <div class="card-title">ORACLE DRIFT <span class="chart-subtitle">% from Binance</span></div>
+      <canvas id="driftChart" height="120"></canvas>
+    </div>
+
+    <!-- Execution Log -->
+    <div class="card exec-log-card">
+      <div class="card-title">EXECUTION LOG · LIVE</div>
+      <div class="exec-log" id="exec-log">
+        <div class="empty-state">Waiting for trades...</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- RIGHT: Stats + market list -->
+  <section class="col-right">
+
+    <div class="card">
+      <div class="card-title">#1 TRADER · STOCKHOLM SERVER</div>
+      <div class="server-info">
+        <div class="server-stat">
+          <span class="sl">SERVER</span>
+          <strong class="green">EU/SWEDEN</strong>
+        </div>
+        <div class="server-stat">
+          <span class="sl">STRATEGY</span>
+          <strong>LATENCY ARB</strong>
+        </div>
+        <div class="server-stat">
+          <span class="sl">FEED AGE</span>
+          <strong id="feed-age">—ms</strong>
+        </div>
+        <div class="server-stat">
+          <span class="sl">EDGE SIGNAL</span>
+          <strong id="edge-signal" class="green">READY</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">ACTIVE BTC MARKETS</div>
+      <div class="market-table-wrap">
+        <table class="market-table">
+          <thead>
+            <tr><th>MARKET</th><th>TTR</th><th>DRIFT</th><th>LAG</th></tr>
+          </thead>
+          <tbody id="market-table-body">
+            <tr><td colspan="4" class="empty-state">Scanning...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">P&amp;L CURVE</div>
+      <canvas id="pnlChart" height="140"></canvas>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
